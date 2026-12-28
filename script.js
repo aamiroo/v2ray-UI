@@ -126,7 +126,8 @@ const els = {
   proxyPopup: document.getElementById("proxyPopup"),
   contextMenu: document.getElementById("contextMenu"),
   toast: document.getElementById("toast"),
-  checkAll: document.getElementById("checkAll")
+  checkAll: document.getElementById("checkAll"),
+  themeBtn: document.getElementById("btnTheme")
 };
 
 function escapeHtml(value) {
@@ -207,7 +208,7 @@ function setStatus(message, tone) {
   els.statusMsgText.textContent = message;
   const dot = els.statusMsg.querySelector(".status-dot");
   dot.className = "status-dot " + (tone === "ok" ? "status-dot-ok" : "status-dot-warn");
-  els.statusMsg.style.color = tone === "ok" ? "#b9d9be" : "#e8c07a";
+  els.statusMsg.style.color = tone === "ok" ? "var(--ok)" : "var(--warn)";
 }
 
 function showToast(message) {
@@ -215,6 +216,31 @@ function showToast(message) {
   els.toast.classList.add("show");
   clearTimeout(showToast._timer);
   showToast._timer = setTimeout(() => els.toast.classList.remove("show"), 1800);
+}
+
+function getPreferredTheme() {
+  const stored = localStorage.getItem("nexroute-theme");
+  if (stored === "light" || stored === "dark") return stored;
+  return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+}
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  const isLight = theme === "light";
+  if (els.themeBtn) {
+    els.themeBtn.title = isLight ? "Switch to dark theme" : "Switch to light theme";
+    els.themeBtn.setAttribute("aria-label", els.themeBtn.title);
+    els.themeBtn.innerHTML = isLight
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  }
+}
+
+function toggleTheme() {
+  const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+  localStorage.setItem("nexroute-theme", next);
+  applyTheme(next);
+  showToast("Theme switched to " + next + " mode.");
 }
 
 function closeMenus() {
@@ -486,15 +512,16 @@ function wireEvents() {
     }
   });
 
-  // Window control buttons are decorative
-  document.querySelectorAll(".win-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      showToast("Window controls are decorative in this standalone HTML recreation.");
+  // Theme toggle
+  if (els.themeBtn) {
+    els.themeBtn.addEventListener("click", () => {
+      toggleTheme();
     });
-  });
+  }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  applyTheme(getPreferredTheme());
   wireEvents();
   updateProxyPopup();
   render();
