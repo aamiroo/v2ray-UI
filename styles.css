@@ -92,12 +92,11 @@ table {
 .titlebar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  height: 38px;
-  min-height: 38px;
-  padding: 0 0 0 10px;
-  background: #1a1b20;
-  border-bottom: 1px solid #2a2b31;
+  height: 40px;
+  min-height: 40px;
+  padding: 0 12px;
+  background: var(--titlebar-bg);
+  border-bottom: 1px solid var(--titlebar-border);
   user-select: none;
 }
 
@@ -109,15 +108,26 @@ table {
 }
 
 .app-icon {
-  width: 20px;
-  height: 20px;
+  width: auto;
+  height: 24px;
   object-fit: contain;
   flex-shrink: 0;
+  display: block;
+}
+
+.brand-name {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  color: var(--text);
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
 }
 
 .app-title {
   font-size: 13px;
-  color: #d8d9de;
+  color: var(--text-muted);
   white-space: nowrap;
   letter-spacing: 0.1px;
 }

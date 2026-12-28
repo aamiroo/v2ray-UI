@@ -1,5 +1,5 @@
 /**
- * v2rayN UI Recreation - visual-only frontend
+ * Nexroute - visual-only frontend
  * No proxy functionality, no network operations, no system changes.
  */
 
@@ -294,7 +294,7 @@ function wireEvents() {
   document.querySelectorAll(".dropdown .dd-item").forEach((item) => {
     item.addEventListener("click", () => {
       closeMenus();
-      showToast("This is a visual-only UI recreation. No action was performed.");
+      showToast("This is a visual demo interface. No action was performed.");
     });
   });
 
@@ -309,19 +309,19 @@ function wireEvents() {
   document.getElementById("btnPromotion").addEventListener("click", () => {
     closeMenus();
     closePopups();
-    showToast("Promotion link is not opened in this visual recreation.");
+    showToast("Promotion link is not opened in this visual demo.");
   });
 
   document.getElementById("btnExit").addEventListener("click", () => {
     closeMenus();
     closePopups();
-    showToast("Exit action is disabled in this visual recreation.");
+    showToast("Exit action is disabled in this visual demo.");
   });
 
   // Toolbar add button
   document.getElementById("btnAdd").addEventListener("click", () => {
     closePopups();
-    showToast("Add-server dialog is not implemented in this visual recreation.");
+    showToast("Add-server dialog is not implemented in this visual demo.");
   });
 
   // Filter
@@ -421,11 +421,11 @@ function wireEvents() {
     }
 
     if (action === "delete" && selected) {
-      showToast("Delete is disabled in this visual recreation.");
+      showToast("Delete is disabled in this visual demo.");
       return;
     }
 
-    showToast("This is a visual-only UI recreation. No action was performed.");
+    showToast("This is a visual demo interface. No action was performed.");
   });
 
   // TUN toggle (visual only)
