@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>v2rayN - V7.24.9 - X64</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- Title bar -->
+    <header class="titlebar">
+      <div class="titlebar-left">
+        <img src="assets/v2rayn.png" alt="" class="app-icon" onerror="this.style.display='none'">
+        <span class="app-title">v2rayN - V7.24.9 - X64</span>
+      </div>
+      <div class="titlebar-right">
+        <button class="win-btn" aria-label="Minimize" title="Minimize">
+          <svg width="10" height="1" viewBox="0 0 10 1" fill="currentColor"><rect width="10" height="1"/></svg>
+        </button>
+        <button class="win-btn" aria-label="Maximize" title="Maximize">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1"><rect x="0.5" y="0.5" width="9" height="9"/></svg>
+        </button>
+        <button class="win-btn win-btn-close" aria-label="Close" title="Close">
+          <svg width="10" height="10" viewBox="0 0 10 10" stroke="currentColor" stroke-width="1.1"><line x1="0" y1="0" x2="10" y2="10"/><line x1="10" y1="0" x2="0" y2="10"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Menu bar -->
+    <nav class="menubar" aria-label="Main menu">
+      <div class="menu-left">
+        <button class="menu-item" data-menu="config">Configuration</button>
+        <button class="menu-item" data-menu="sub">SubscriptionGroup</button>
+        <button class="menu-item" data-menu="settings">Settings</button>
+        <button class="menu-item" data-menu="help">Help</button>
+        <div class="menu-sep"></div>
+        <button class="menu-action" id="btnReload" title="Reload">
+          <svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+          <span>Reload</span>
+        </button>
+      </div>
+      <div class="menu-right">
+        <button class="menu-action menu-action-promo" id="btnPromotion" title="Promotion">
+          <svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          <span>Promotion</span>
+        </button>
+        <button class="menu-action menu-action-exit" id="btnExit" title="Exit">
+          <svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Exit</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Dropdown menus -->
+    <div class="dropdown" id="dropdown-config" role="menu">
+      <button class="dd-item"><span class="dd-icon">+</span>Add [VMess] server</button>
+      <button class="dd-item"><span class="dd-icon">+</span>Add [VLESS] server</button>
+      <button class="dd-item"><span class="dd-icon">+</span>Add [Shadowsocks] server</button>
+      <button class="dd-item"><span class="dd-icon">+</span>Add [Trojan] server</button>
+      <button class="dd-item"><span class="dd-icon">+</span>Add [Hysteria2] server</button>
+      <button class="dd-item"><span class="dd-icon">+</span>Add [TUIC] server</button>
+      <button class="dd-item"><span class="dd-icon">+</span>Add [WireGuard] server</button>
+      <button class="dd-item"><span class="dd-icon">+</span>Add [Socks] server</button>
+      <button class="dd-item"><span class="dd-icon">+</span>Add [HTTP] server</button>
+      <div class="dd-sep"></div>
+      <button class="dd-item"><span class="dd-icon">&#128203;</span>Add server via clipboard</button>
+      <button class="dd-item"><span class="dd-icon">&#128196;</span>Import bulk URL from clipboard</button>
+      <div class="dd-sep"></div>
+      <button class="dd-item"><span class="dd-icon">&#9881;</span>Add a custom configuration server</button>
+    </div>
+    <div class="dropdown" id="dropdown-sub" role="menu">
+      <button class="dd-item"><span class="dd-icon">+</span>Add</button>
+      <button class="dd-item"><span class="dd-icon">&#9998;</span>Edit</button>
+      <button class="dd-item"><span class="dd-icon">&#128465;</span>Delete</button>
+      <div class="dd-sep"></div>
+      <button class="dd-item"><span class="dd-icon">&#8635;</span>Update subscription</button>
+      <button class="dd-item"><span class="dd-icon">&#8635;</span>Update subscription (via proxy)</button>
+    </div>
+    <div class="dropdown" id="dropdown-settings" role="menu">
+      <button class="dd-item"><span class="dd-icon">&#9881;</span>Option setting</button>
+      <button class="dd-item"><span class="dd-icon">&#9881;</span>Routing setting</button>
+      <button class="dd-item"><span class="dd-icon">&#9881;</span>DNS setting</button>
+      <button class="dd-item"><span class="dd-icon">&#9881;</span>Full config template setting</button>
+      <div class="dd-sep"></div>
+      <button class="dd-item"><span class="dd-icon">&#8634;</span>Reboot as administrator</button>
+      <div class="dd-sep"></div>
+      <button class="dd-item"><span class="dd-icon">&#128190;</span>Backup and restore</button>
+    </div>
+    <div class="dropdown" id="dropdown-help" role="menu">
+      <button class="dd-item"><span class="dd-icon">&#10067;</span>Check Update</button>
+      <div class="dd-sep"></div>
+      <button class="dd-item"><span class="dd-icon">&#8505;</span>About</button>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <button class="tool-btn" title="Servers" aria-label="Servers">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        </button>
+        <button class="tool-btn" title="Add" aria-label="Add" id="btnAdd">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="tool-sep"></div>
+        <div class="filter-wrap">
+          <svg class="filter-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
+          <input type="text" class="filter-input" id="filterInput" placeholder="Filter, press Enter to execute" spellcheck="false">
+          <button class="filter-clear" id="filterClear" title="Clear" aria-label="Clear filter">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="toolbar-right">
+        <button class="tool-btn" title="Sort by test result" aria-label="Sort">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6h13M3 12h9M3 18h5"/><path d="M19 6v12M16 15l3 3 3-3"/></svg>
+        </button>
+        <button class="tool-btn" title="Test speed" aria-label="Speed test">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M22 12a10 10 0 1 0-20 0"/><path d="M12 12l4-4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+    <!-- Subscription group tabs -->
+    <div class="group-bar">
+      <div class="group-tabs" id="groupTabs">
+        <button class="group-tab active" data-group="all">All</button>
+        <button class="group-tab" data-group="sample-group-a">Sample Group A</button>
+        <button class="group-tab" data-group="sample-group-b">Sample Group B</button>
+      </div>
+      <div class="group-meta">
+        <span id="groupCount">6 items</span>
+      </div>
+    </div>
+
+    <!-- Main content: profiles table -->
+    <main class="content">
+      <div class="table-wrap" id="tableWrap">
+        <table class="profiles-table">
+          <thead>
+            <tr>
+              <th class="col-check"><span class="th-inner"><input type="checkbox" id="checkAll" aria-label="Select all"></span></th>
+              <th class="col-type"><span class="th-inner">Type</span></th>
+              <th class="col-remarks"><span class="th-inner">Remarks</span></th>
+              <th class="col-address"><span class="th-inner">Address</span></th>
+              <th class="col-port"><span class="th-inner">Port</span></th>
+              <th class="col-transport"><span class="th-inner">Transport</span></th>
+              <th class="col-tls"><span class="th-inner">TLS</span></th>
+              <th class="col-sub"><span class="th-inner">Sub group</span></th>
+              <th class="col-delay"><span class="th-inner">Delay (ms)</span></th>
+              <th class="col-speed"><span class="th-inner">Speed (MB/s)</span></th>
+              <th class="col-today-up"><span class="th-inner">Today's upload</span></th>
+              <th class="col-today-down"><span class="th-inner">Today's download</span></th>
+              <th class="col-total"><span class="th-inner">Total</span></th>
+            </tr>
+          </thead>
+          <tbody id="profilesBody">
+            <!-- Rows rendered by script.js -->
+          </tbody>
+        </table>
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          </div>
+          <p>No servers yet</p>
+          <p class="empty-sub">Add a server configuration or import a subscription to get started.</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Status bar -->
+    <footer class="statusbar">
+      <div class="status-left">
+        <div class="status-item status-inbound">
+          <span class="status-label">Local:</span>
+          <span class="status-value" id="statusInbound">[mixed:10808]</span>
+        </div>
+        <div class="status-sep"></div>
+        <div class="status-item status-tun">
+          <span class="status-label">EnableTun</span>
+          <button class="toggle" id="tunToggle" role="switch" aria-checked="false" aria-label="Enable Tun">
+            <span class="toggle-knob"></span>
+          </button>
+        </div>
+        <div class="status-sep"></div>
+        <div class="status-item status-proxy">
+          <button class="status-link" id="btnSystemProxy" title="System proxy">
+            <svg class="mi mi-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span id="statusProxyText">Clear system proxy</span>
+            <svg class="mi mi-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="status-right">
+        <div class="status-item status-msg" id="statusMsg">
+          <span class="status-dot status-dot-warn"></span>
+          <span id="statusMsgText">Invalid configuration, please check or reselect</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- System proxy popup -->
+    <div class="popup" id="proxyPopup">
+      <button class="popup-item" data-proxy="clear"><span class="popup-radio"></span>Clear system proxy</button>
+      <button class="popup-item" data-proxy="set"><span class="popup-radio"></span>Set system proxy</button>
+      <button class="popup-item" data-proxy="none"><span class="popup-radio"></span>Do not change system proxy</button>
+      <button class="popup-item" data-proxy="pac"><span class="popup-radio"></span>Set system proxy (PAC mode)</button>
+    </div>
+
+    <!-- Context menu -->
+    <div class="context-menu" id="contextMenu">
+      <button class="dd-item" data-action="set-active">Set as active server</button>
+      <div class="dd-sep"></div>
+      <button class="dd-item" data-action="edit">Edit server</button>
+      <button class="dd-item" data-action="clone">Clone server</button>
+      <button class="dd-item" data-action="share">Share server</button>
+      <div class="dd-sep"></div>
+      <button class="dd-item" data-action="tcping">Test server latency (tcping)</button>
+      <button class="dd-item" data-action="reallatency">Test server real delay</button>
+      <button class="dd-item" data-action="speed">Test download speed</button>
+      <div class="dd-sep"></div>
+      <button class="dd-item dd-item-danger" data-action="delete">Delete server</button>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
